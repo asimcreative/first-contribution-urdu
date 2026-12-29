@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ur-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>First Contribution in Urdu: apna pehla GitHub pull request</title>
+  <meta name="description" content="Pakistani students aur developers ke liye muft practice repo: Roman Urdu me qadam ba qadam seekhein ke GitHub par fork, commit aur pull request kaise karte hain. Bot ek minute me merge karta hai.">
+  <link rel="canonical" href="https://asimcreative.github.io/first-contribution-urdu/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="First Contribution in Urdu: apna pehla GitHub pull request">
+  <meta property="og:description" content="Roman Urdu me seekhein ke GitHub par pehla pull request kaise bhejte hain. Apna naam contributors ki deewar par lagayein.">
+  <meta property="og:url" content="https://asimcreative.github.io/first-contribution-urdu/">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "GitHub par apna pehla pull request kaise bhejein",
+    "description": "Roman Urdu me qadam ba qadam guide: fork, nayi file, commit aur pull request.",
+    "inLanguage": "ur-Latn",
+    "tool": [{ "@type": "HowToTool", "name": "GitHub account" }],
+    "step": [
+      { "@type": "HowToStep", "name": "Fork", "text": "github.com/asimcreative/first-contribution-urdu par Fork dabayein." },
+      { "@type": "HowToStep", "name": "Nayi file", "text": "Apne fork ke contributors folder me apne username ke naam ki .md file banayein, jisme name, city aur message ki lines hon." },
+      { "@type": "HowToStep", "name": "Commit", "text": "Commit changes dabayein, message me Add aur apna username likhein." },
+      { "@type": "HowToStep", "name": "Pull request", "text": "Contribute, phir Open pull request dabayein. Bot file check kar ke merge kar dega." }
+    ],
+    "author": { "@type": "Person", "name": "Muhammad Asim Saleem", "url": "https://www.asimsaleem.dev" }
+  }
+  </script>
+  <style>
+    :root { --ink: #0f172a; --muted: #475569; --line: #e2e8f0; --bg: #f8fafc; --brand: #16a34a; --brand-dark: #15803d; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+    a { color: var(--brand-dark); }
+    .wrap { padding: 0 clamp(16px, 5vw, 72px); }
+    header { background: linear-gradient(135deg, #052e16, #166534 60%, #22c55e); color: #fff; padding: 64px 0 56px; }
+    header h1 { font-size: clamp(30px, 5vw, 54px); line-height: 1.15; margin: 0 0 14px; max-width: 20ch; }
+    header p { font-size: clamp(17px, 2vw, 21px); margin: 0 0 26px; max-width: 62ch; color: #dcfce7; }
+    .cta { display: inline-block; background: #fff; color: #14532d; font-weight: 700; text-decoration: none; padding: 13px 22px; border-radius: 10px; margin: 0 10px 10px 0; }
+    .cta.ghost { background: transparent; color: #fff; border: 2px solid #bbf7d0; }
+    main section { padding: 48px 0 8px; }
+    h2 { font-size: clamp(24px, 3vw, 32px); margin: 0 0 18px; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; padding: 0; list-style: none; counter-reset: s; }
+    .steps li { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px 20px 18px; counter-increment: s; }
+    .steps li::before { content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; margin-bottom: 10px; }
+    .steps b { display: block; font-size: 18px; margin-bottom: 4px; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 16px 18px; border-radius: 12px; overflow-x: auto; font-size: 15px; }
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    p code, li code { background: #e2e8f0; padding: 1px 6px; border-radius: 5px; font-size: .92em; }
+    .wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; padding: 0; list-style: none; }
+    .wall a { display: flex; flex-direction: column; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px 10px; text-decoration: none; color: var(--ink); font-size: 15px; word-break: break-all; text-align: center; }
+    .wall a:hover { border-color: var(--brand); }
+    .wall img { width: 64px; height: 64px; border-radius: 50%; background: var(--line); }
+    .count { color: var(--muted); }
+    details { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+    summary { font-weight: 650; cursor: pointer; }
+    footer { padding: 40px 0 48px; color: var(--muted); font-size: 15px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Apna pehla GitHub pull request, Urdu me seekhein</h1>
+      <p>Ek chhoti si file banayein, pull request bhejein, aur ek minute me aap ka naam neeche contributors ki deewar par. Har qadam Roman Urdu me samjhaya gaya hai, aur galti ho to bot khud bata deta hai.</p>
+      <a class="cta" href="https://github.com/asimcreative/first-contribution-urdu#readme">Shuru karein</a>
+      <a class="cta ghost" href="https://github.com/asimcreative/first-contribution-urdu/fork">Fork karein</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h2>4 qadam, koi software nahi</h2>
+      <ol class="steps">
+        <li><b>Fork</b>Repo ke page par <strong>Fork</strong> dabayein. Is ki copy aap ke account me ban jayegi.</li>
+        <li><b>Nayi file</b>Apne fork ke <code>contributors</code> folder me <strong>Add file → Create new file</strong>. Naam: <code>apna-username.md</code></li>
+        <li><b>Commit</b>File me apna naam likhein (neeche misaal), phir <strong>Commit changes</strong>.</li>
+        <li><b>Pull request</b><strong>Contribute → Open pull request</strong>. Bot check kar ke merge kar dega.</li>
+      </ol>
+      <p>File me ye lines likhein. Sirf <code>name</code> zaroori hai, aur link allowed nahi:</p>
+      <pre><code>name: Ali Khan
+city: Lahore
+message: Mera pehla contribution!</code></pre>
+      <p>Terminal se karna chahte hain? <a href="https://github.com/asimcreative/first-contribution-urdu#tareeqa-2-terminal-aur-git-se">git wala tareeqa README me hai</a>.</p>
+    </section>
+
+    <section>
+      <h2>Contributors ki deewar <span class="count" id="count"></span></h2>
+      <ul class="wall" id="wall"><li>Load ho raha hai…</li></ul>
+    </section>
+
+    <section>
+      <h2>Sawal</h2>
+      <details><summary>Kya ye muft hai?</summary><p>Haan. GitHub account muft hai, aur ye repo MIT license ke tehat open source hai.</p></details>
+      <details><summary>Mera pull request merge kyun nahi hua?</summary><p>Bot ne pull request par comment me wajah likhi hogi: aksar file ka naam username se alag hota hai, ya ek se zyada file badal di gayi hoti hai. File theek kar ke usi branch par dobara commit karein.</p></details>
+      <details><summary>Is ke baad kya karun?</summary><p><a href="https://goodfirstissue.dev">goodfirstissue.dev</a> par asli projects ke aasaan issues dhoondein. Kisi README ka typo theek karna bhi achha pehla asli PR hai.</p></details>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <a href="https://github.com/asimcreative/first-contribution-urdu">GitHub par source</a> · MIT License · Built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>
+  </footer>
+
+  <script>
+    (async () => {
+      const wall = document.getElementById('wall');
+      try {
+        const res = await fetch('https://api.github.com/repos/asimcreative/first-contribution-urdu/contents/contributors');
+        if (!res.ok) throw new Error(res.status);
+        const users = (await res.json()).map((f) => f.name).filter((n) => /^[a-z0-9-]+\.md$/.test(n)).map((n) => n.slice(0, -3));
+        wall.replaceChildren(...users.map((u) => {
+          const li = document.createElement('li');
+          const a = Object.assign(document.createElement('a'), { href: `https://github.com/${u}` });
+          const img = Object.assign(document.createElement('img'), { src: `https://github.com/${u}.png?size=128`, alt: '', loading: 'lazy', width: 64, height: 64 });
+          a.append(img, document.createTextNode(u));
+          li.append(a);
+          return li;
+        }));
+        document.getElementById('count').textContent = `(${users.length})`;
+      } catch {
+        wall.innerHTML = '<li>Deewar abhi load nahi ho saki. <a href="https://github.com/asimcreative/first-contribution-urdu/tree/main/contributors">GitHub par dekhein</a>.</li>';
+      }
+    })();
+  </script>
+</body>
+</html>

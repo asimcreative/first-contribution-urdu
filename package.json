@@ -1,0 +1,11 @@
+{
+  "name": "first-contribution-urdu",
+  "private": true,
+  "description": "Make your first GitHub pull request, a step-by-step guide in Urdu",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "license": "MIT",
+  "author": "Muhammad Asim Saleem (https://www.asimsaleem.dev)"
+}

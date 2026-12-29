@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm test
+      - name: Every contributor file is valid
+        run: |
+          node --input-type=module -e "
+          import { readdirSync, readFileSync } from 'node:fs';
+          import { parseCard } from './scripts/check-pr.mjs';
+          let bad = 0;
+          for (const f of readdirSync('contributors')) {
+            if (!/^[a-z0-9-]+\.md$/.test(f)) { console.log('bad file name:', f); bad++; continue; }
+            const { problems } = parseCard(readFileSync('contributors/' + f, 'utf8'));
+            if (problems.length) { console.log(f, problems); bad++; }
+          }
+          process.exit(bad ? 1 : 0);"

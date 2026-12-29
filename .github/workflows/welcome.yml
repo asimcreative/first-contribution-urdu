@@ -1,29 +1,29 @@
-# Checks a first-contribution pull request and merges it when it only adds the author's own file.
-# pull_request_target runs with this repository's token, so it must never check out or run the
-# pull request's code: it checks out main and reads the pull request through the API.
+# Checks open first-contribution pull requests and merges the ones that only add the author's own file.
+# It runs on a schedule, not on pull_request_target: it checks out main and reads pull requests
+# through the API, so no code from a pull request is ever run with this repository's token.
 name: Welcome
 
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened]
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
   pull-requests: write
+  issues: write
 
 concurrency:
-  group: welcome-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+  group: welcome
+  cancel-in-progress: false
 
 jobs:
   check:
-    if: github.event.pull_request.user.login != github.repository_owner
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: main
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:
@@ -32,5 +32,3 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          AUTHOR: ${{ github.event.pull_request.user.login }}

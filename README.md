@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/asimcreative/first-contribution-urdu/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/first-contribution-urdu/actions/workflows/ci.yml) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](#tareeqa-1-sirf-browser-se-koi-software-nahi) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
 
-First Contribution in Urdu is a free, beginner-friendly practice repository where developers and students in Pakistan make their first open-source contribution on GitHub, with every step explained in Roman Urdu. You add one small file with your name, open a pull request, and a bot checks it and merges it within a minute, so you see the whole fork, commit and pull request flow end to end. It is maintained by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
+First Contribution in Urdu is a free, beginner-friendly practice repository where developers and students in Pakistan make their first open-source contribution on GitHub, with every step explained in Roman Urdu. You add one small file with your name, open a pull request, and a bot checks it and merges it, usually within half an hour, so you see the whole fork, commit and pull request flow end to end. It is maintained by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
 **Contributors ki deewar:** [asimcreative.github.io/first-contribution-urdu](https://asimcreative.github.io/first-contribution-urdu/)
 
@@ -37,7 +37,7 @@ message: Mera pehla contribution!
 6. **Commit changes…** dabayein. Message me likhein `Add ali-khan` aur phir se **Commit changes** dabayein.
 7. Apne fork ke main page par **Contribute** → **Open pull request** → **Create pull request** dabayein.
 
-Bas! Ek minute ke andar bot aap ki file check karega. Sab theek hua to woh pull request merge kar ke aap ko mubarakbad ka comment karega. Kuch theek karna ho to woh bata dega: apne fork me wahi file edit kar ke dobara commit karein, bot khud dobara check karega.
+Bas! Bot har 15 minute me naye pull requests check karta hai, is liye aam taur par aadhe ghante ke andar jawab aa jata hai. Sab theek hua to woh pull request merge kar ke aap ko mubarakbad ka comment karega. Kuch theek karna ho to woh bata dega: apne fork me wahi file edit kar ke dobara commit karein, bot khud dobara check karega.
 
 ## Tareeqa 2: terminal aur git se
 
@@ -103,7 +103,7 @@ Haan, aap ki file aur commit is repo ki history me rahenge, aur aap ka GitHub pr
 
 ### Bot kaise kaam karta hai? Kya ye mehfooz hai?
 
-[`scripts/check-pr.mjs`](scripts/check-pr.mjs) pull request ko sirf GitHub API se parhta hai aur us ka koi code nahi chalata. Sirf ek nayi file, sahi naam aur sahi format ho to woh merge karta hai. Baaqi sab maintainer khud dekhta hai.
+Har 15 minute me [`scripts/check-pr.mjs`](scripts/check-pr.mjs) chalta hai. Woh pull request ko sirf GitHub API se parhta hai aur us ka koi code nahi chalata. Sirf ek nayi file, sahi naam aur sahi format ho to woh merge karta hai. Baaqi sab maintainer khud dekhta hai.
 
 ## Development
 

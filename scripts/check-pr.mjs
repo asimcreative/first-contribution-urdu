@@ -1,6 +1,6 @@
 // Checks a pull request that adds one contributor file, and merges it when it is valid.
-// Run by .github/workflows/welcome.yml on pull_request_target. It reads the pull request
-// through the API only and never runs code from the pull request.
+// Run by .github/workflows/welcome.yml every 15 minutes. It reads open pull requests
+// through the API only and never runs code from a pull request.
 
 const KEYS = { name: { required: true, max: 60 }, city: { required: false, max: 40 }, message: { required: false, max: 140 } };
 const LINK = /https?:|www\.|\.(com|net|org|io|pk|xyz|ru|top|info)\b/i;
@@ -66,28 +66,48 @@ async function api(path, init = {}) {
   return body;
 }
 
-async function main() {
-  const number = process.env.PR_NUMBER;
-  const author = process.env.AUTHOR;
+// One marker per checked commit, so a pull request gets one comment per change and not one every run.
+const marker = (sha) => `<!-- welcome-bot:${sha} -->`;
+
+async function handle(pr, dry) {
+  const number = pr.number;
+  const author = pr.user.login;
+  const comment = (body) => (dry ? console.log(`[dry run] #${number} comment:\n${body}`)
+    : api(`/issues/${number}/comments`, { method: 'POST', body: JSON.stringify({ body: `${body}\n\n${marker(pr.head.sha)}` }) }));
+  const comments = await api(`/issues/${number}/comments?per_page=100`);
+  const seen = comments.some((c) => c.body && c.body.includes(marker(pr.head.sha)));
+
   const files = await api(`/pulls/${number}/files?per_page=100`);
   const result = checkPullRequest(files, author);
-  const dry = Boolean(process.env.DRY_RUN);
-  const comment = (body) => (dry ? console.log(`[dry run] comment:\n${body}`) : api(`/issues/${number}/comments`, { method: 'POST', body: JSON.stringify({ body }) }));
-
   if (!result.ok) {
-    await comment(`Assalam o Alaikum @${author}! Shukriya, aap qareeb hain. Bas ye theek kar dein:\n\n${result.problems.map((p) => `- ${p}`).join('\n')}\n\nFile theek kar ke isi branch par dobara commit karein, main khud dobara check kar lunga. Poora tareeqa [README](https://github.com/asimcreative/first-contribution-urdu#readme) me hai.`);
-    console.log(result.problems.join('\n'));
-    process.exitCode = 1;
+    console.log(`#${number} by ${author}: ${result.problems.length} problem(s)${seen ? ', already told' : ''}`);
+    if (!seen) await comment(`Assalam o Alaikum @${author}! Shukriya, aap qareeb hain. Bas ye theek kar dein:\n\n${result.problems.map((p) => `- ${p}`).join('\n')}\n\nFile theek kar ke isi branch par dobara commit karein, main khud dobara check kar lunga. Poora tareeqa [README](https://github.com/asimcreative/first-contribution-urdu#readme) me hai.`);
     return;
   }
   if (dry) { console.log(`[dry run] would merge #${number}`, result.fields); return; }
   try {
-    await api(`/pulls/${number}/merge`, { method: 'PUT', body: JSON.stringify({ merge_method: 'squash', commit_title: `Add ${author} to the contributors (#${number})` }) });
+    await api(`/pulls/${number}/merge`, { method: 'PUT', body: JSON.stringify({ merge_method: 'squash', sha: pr.head.sha, commit_title: `Add ${author} to the contributors (#${number})` }) });
   } catch (e) {
-    await comment(`@${author}, aap ki file bilkul theek hai, lekin abhi merge nahi ho saka (${e.message}). Maintainer jaldi dekh lenge.`);
-    throw e;
+    console.log(`#${number} by ${author}: merge failed: ${e.message}`);
+    if (!seen) await comment(`@${author}, aap ki file bilkul theek hai, lekin abhi merge nahi ho saki (${e.message}). Agar \`contributors/${author.toLowerCase()}.md\` pehle se maujood hai to aap pehle hi contributor hain! Warna maintainer jaldi dekh lenge.`);
+    return;
   }
+  console.log(`#${number} by ${author}: merged`);
   await comment(`Mubarak ho @${author}! 🎉 Aap ka pehla contribution merge ho gaya hai, aur aap ka naam ab [contributors ki deewar](https://asimcreative.github.io/first-contribution-urdu/) par hai.\n\nAgla qadam: kisi asli project me madad karein. [goodfirstissue.dev](https://goodfirstissue.dev) par naye logon ke liye issues milte hain. Is repo ko ⭐ star de dein to doosre seekhne wale bhi ise dhoond sakein.`);
 }
 
-if (process.env.PR_NUMBER) main().catch((e) => { console.error(e.message); process.exitCode = 1; });
+async function main() {
+  const dry = Boolean(process.env.DRY_RUN);
+  const owner = process.env.REPO.split('/')[0].toLowerCase();
+  const pulls = process.env.PR_NUMBER
+    ? [await api(`/pulls/${process.env.PR_NUMBER}`)]
+    : await api('/pulls?state=open&per_page=50&sort=created&direction=asc');
+  for (const pr of pulls) {
+    if (pr.state !== 'open' || pr.draft) continue;
+    if (pr.user.login.toLowerCase() === owner && !process.env.AUTHOR) continue; // the maintainer's own pull requests are reviewed by hand
+    if (process.env.AUTHOR) pr.user = { login: process.env.AUTHOR }; // local testing only
+    await handle(pr, dry);
+  }
+}
+
+if (process.env.REPO && process.env.GITHUB_TOKEN) main().catch((e) => { console.error(e.message); process.exitCode = 1; });
